@@ -136,8 +136,8 @@ journeykit/
 ├── examples/kindergarteneintritt/   # worked, synthetic example incl. raw inputs
 ├── examples/baubewilligung/        # second domain: transferability check and findings
 ├── examples/musikschule/           # third domain: costs, avoidable contacts, deadlines
-├── docs/                            # concept, architecture decisions, demo image
-├── scripts/                         # repo checks, scorer for the extraction test set
+├── docs/                            # concept, architecture decisions, evaluation kit, demo image
+├── scripts/                         # repo checks, scorer for the extraction test set, evaluation tools
 ├── tests/                           # pytest
 └── CLAUDE.md                        # entry point for working on this repo with Claude Code
 ```

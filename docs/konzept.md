@@ -127,6 +127,12 @@ etwas übersehen, Pipeline hat etwas erfunden, Pipeline hat etwas gefunden,
 das die manuelle Journey übersehen hat. Erst dieser Vergleich sagt, was
 «methodisch rigoros» konkret heisst.
 
+Ablauf, Voraussetzungen und Kriterium stehen in `docs/evaluation/`; die
+Werkzeuge in `scripts/eval_real.py` laufen lokal, das Material bleibt unter
+`/eval/`. Gemessen wird auf zwei Ebenen: die Extraktion gegen ein Gold zweier
+Codierender, deren Übereinstimmung die Messlatte ist, und die Journey der
+Pipeline gegen die manuelle in einem Arbeitsblatt mit den drei Klassen oben.
+
 ### Übertragbarkeit: was dem Modell in anderen Bereichen gefehlt hat
 
 Bevor die Synthese an echtem Material gemessen wird, prüfen synthetische
@@ -180,7 +186,7 @@ Ursachen als Feld (ADR-0007, ADR-0008), Fristen bisher nur als Muster.
 ## Roadmap
 
 1. ~~GitHub-Repo, CI grün, Secret Scanning (0.1.x)~~ – erledigt am 2026-10-07
-2. Evaluation gegen eine reale Ground-Truth-Journey (0.2); ihr Review ist die erste Runde mit Rückmeldedateien (ADR-0009, Stufe 1)
+2. Evaluation gegen eine reale Ground-Truth-Journey (0.2); ihr Review ist die erste Runde mit Rückmeldedateien (ADR-0009, Stufe 1). Kit bereit (`docs/evaluation/`, `scripts/eval_real.py`); offen: Freigaben, Material, Kriterium festlegen
 3. ~~Testsatz für die Extraktion: Input → erwartete Atome (0.2)~~ – `skill/user-journey/evals/extraction/`, acht synthetische Fälle, je drei Läufe mit alter und aktueller Schablone: trennt über Feldtreue (96 % gegen 100 %) und Regeln, nicht über die Abdeckung; die aktuelle Schablone schöpft ihn aus. Drei unabhängig geschriebene Fälle (Material und Gold von getrennten Subagenten ohne Schablone): Abdeckung 98–100 % für beide Schablonen, aber die aktuelle fasst lange Redebeiträge gröber und übersieht dort einzelne Aussagen. Eine Körnungsregel «nicht pro Redebeitrag» behob das, teilte aber auch kurze Redebeiträge und wurde verworfen; die engere Fassung (nur Interviews, kurze Redebeiträge bleiben ein Atom) erfüllt das vorab festgelegte Kriterium, auch in einem Bestätigungslauf, und steht in `evidenz.md`. Der Richtwert für die Zahl der Atome je Interview ist durch eine gemessene Grössenordnung ersetzt; an realem Material zu prüfen. Ob ein kurzer Redebeitrag mit Problem und Ausweg zwei Atome wird (ein Atom trägt nur ein Signal), entscheidet eine vorab festgelegte Regel am realen Material; bis dahin prüft die Synthese solche Atome auf beides. Ausbau mit Material aus der Evaluation offen
 4. ~~Zweites Beispiel aus einem anderen Verwaltungsbereich (0.2)~~ – `examples/baubewilligung/`; Befunde zur Übertragbarkeit (Handelnde Dritte, Kanal «Publikation», Quellenart für Geschäftskontrolle, Dauer von Wartephasen u. a.) im Beispiel-README, grösstenteils umgesetzt; drittes Beispiel `examples/musikschule/` (H8–H15): Kostenfeld umgesetzt (ADR-0007, #15), Ursachenketten umgesetzt (ADR-0008), Fristen der Persona als Muster; Übersicht im Abschnitt «Evaluation»
 5. Viewer: Rückmeldungen zur Journey (Kommentarfunktion) – ADR-0009 angenommen (2026-10-28), Stufe 1 mit der Evaluation (Punkt 2): Rückmeldedatei statt Versand, Triage mit `journeykit review`, Rückmeldungen als Hinweis, nicht als Beleg; ~~visueller Versionsvergleich~~ – umgesetzt: `journeykit render … --compare ALT` bettet die frühere Fassung samt Diff aus `diff.py` ein, Tab «Vergleich» mit den Zahlen der Übersicht vorher → nachher, Belegen je Phase, beiden Gefühlskurven und den Modelländerungen; ~~Export der Heatmap~~ – umgesetzt: SVG und CSV aus dem Modell (`journeykit export --format heatmap-svg|heatmap-csv`), im Evidenz-Layer zum Speichern; ~~französische UI, Lint-Meldungen, Exporte, Diff und CLI~~ – umgesetzt (`--lang fr` je Befehl, `JOURNEYKIT_LANG`)

@@ -136,8 +136,8 @@ journeykit/
 ├── examples/kindergarteneintritt/   # durchgerechnetes, synthetisches Beispiel inkl. Rohmaterial
 ├── examples/baubewilligung/        # zweiter Bereich: Übertragbarkeitsprüfung und Befunde
 ├── examples/musikschule/           # dritter Bereich: Kosten, vermeidbare Kontakte, Fristen
-├── docs/                            # Konzept, Architekturentscheide, Demo-Bild
-├── scripts/                         # Repo-Prüfungen, Scorer für den Testsatz Extraktion
+├── docs/                            # Konzept, Architekturentscheide, Evaluations-Kit, Demo-Bild
+├── scripts/                         # Repo-Prüfungen, Scorer für den Testsatz Extraktion, Evaluationswerkzeuge
 ├── tests/                           # pytest
 └── CLAUDE.md                        # Einstieg für die Arbeit an diesem Repo mit Claude Code
 ```

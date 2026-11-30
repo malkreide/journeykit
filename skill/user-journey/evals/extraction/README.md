@@ -48,7 +48,9 @@ python scripts/eval_extraction.py signale
 ```
 
 Fälle ausserhalb des Testsatzes, etwa das lokale Material der Evaluation unter
-`/eval/`, wertet man mit `--cases <verzeichnis>` vor dem Unterbefehl.
+`/eval/`, wertet man mit `--cases <verzeichnis>` vor dem Unterbefehl. Wie reales
+Material zu einem Fall wird (Anonymisierung, Gold zweier Codierender, Bericht nur
+mit Zahlen), steht in [`docs/evaluation/`](../../../../docs/evaluation/README.md).
 
 Eine ältere Schablone prüft man mit ihrer `evidenz.md`:
 `git show <commit>:skill/user-journey/references/evidenz.md > /tmp/alt.md` und

@@ -1,0 +1,11 @@
+{
+  "title": "Interview 1 – Anmeldung Tagesbetreuung",
+  "kind": "interview",
+  "class": "reported",
+  "source_id": "int-1",
+  "prefix": "i1",
+  "phases": ["orientierung", "anmeldung", "warten", "eintritt"],
+  "persona": "eltern-berufstaetig",
+  "interviewer": ["I"],
+  "known_atoms": []
+}
